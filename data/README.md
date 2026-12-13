@@ -1,8 +1,23 @@
 NAB Data Corpus
 ---
 
-Data are ordered, timestamped, single-valued metrics. All data files contain anomalies, unless otherwise noted.
+Each file contains a sequence of timestamped, single-valued metrics. All data files contain anomalies, unless otherwise noted.
 
+
+### Reading timestamps
+
+Preserve file order and use the row position as a unique identifier when
+comparing detector outputs. Timestamps can repeat or move backwards. For
+example, in `realKnownCause/` (counting the header as line 1):
+
+- In `machine_temperature_system_failure.csv`, lines 10139–10150 and
+  10151–10162 cover the same 12 times with different readings. The clock
+  moves from 02:55 to 02:00 on 2014-01-07 between the two blocks.
+- In `ec2_request_latency_system_failure.csv`, lines 558–569 contain 12
+  different readings for 2014-03-09 03:00:00.
+
+Using a timestamp as a unique key would silently discard readings in both
+files. Time intervals can also vary between consecutive rows.
 
 ### Real data
 - realAWSCloudwatch/
@@ -29,7 +44,7 @@ Data are ordered, timestamped, single-valued metrics. All data files contain ano
 	story behind this data in the [Numenta
 	blog](http://numenta.com/blog/anomaly-of-the-week.html).
 	- machine_temperature_system_failure.csv: Temperature sensor data of an
-	internal component of a large, industrial mahcine. The first anomaly is a
+	internal component of a large, industrial machine. The first anomaly is a
 	planned shutdown of the machine. The second anomaly is difficult to detect and
 	directly led to the third anomaly, a catastrophic failure of the machine.
 	- nyc_taxi.csv: Number of NYC taxi passengers, where the five anomalies occur
