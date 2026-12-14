@@ -27,6 +27,20 @@
             "threshold": 0.9845962524414067
         }
     },
+    "causalStream": {
+        "reward_low_FN_rate": {
+            "score": 53.59852144047231,
+            "threshold": 0.5103819456413221
+        },
+        "reward_low_FP_rate": {
+            "score": 43.42237093554565,
+            "threshold": 0.5822727272727273
+        },
+        "standard": {
+            "score": 62.45934315287258,
+            "threshold": 0.5659003505035083
+        }
+    },
     "contextOSE": {
         "reward_low_FN_rate": {
             "score": 22.67222031445549,
